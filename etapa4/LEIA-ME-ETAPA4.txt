@@ -1,0 +1,9 @@
+# Etapa 4
+
+## requirements.txt
+Instale as bibliotecas com:
+
+pip install -r requirements.txt
+
+## .gitignore
+Esse arquivo evita que arquivos temporários do Python sejam enviados ao GitHub.

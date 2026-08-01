@@ -1,0 +1,47 @@
+-- =====================================================
+-- Projeto Avaliativo - Módulo 1
+-- Carreira Tech - Trilha Análise de Dados
+-- Arquivo: consultas.sql
+-- =====================================================
+
+-- QUERY 1
+-- Salário por Departamento e Cargo
+
+SELECT
+    E.EMPLOYEE_ID,
+    E.FIRST_NAME,
+    E.LAST_NAME,
+    E.SALARY,
+    D.DEPARTMENT_NAME,
+    J.JOB_TITLE
+FROM HR.EMPLOYEES E
+LEFT JOIN HR.DEPARTMENTS D
+    ON E.DEPARTMENT_ID = D.DEPARTMENT_ID
+LEFT JOIN HR.JOBS J
+    ON E.JOB_ID = J.JOB_ID
+WHERE E.DEPARTMENT_ID IS NOT NULL;
+
+
+-- QUERY 2
+-- Funcionários por Região
+
+SELECT
+    E.EMPLOYEE_ID,
+    E.FIRST_NAME,
+    E.LAST_NAME,
+    E.SALARY,
+    D.DEPARTMENT_NAME,
+    L.CITY,
+    L.STATE_PROVINCE,
+    C.COUNTRY_NAME,
+    R.REGION_NAME
+FROM HR.EMPLOYEES E
+LEFT JOIN HR.DEPARTMENTS D
+    ON E.DEPARTMENT_ID = D.DEPARTMENT_ID
+LEFT JOIN HR.LOCATIONS L
+    ON D.LOCATION_ID = L.LOCATION_ID
+LEFT JOIN HR.COUNTRIES C
+    ON L.COUNTRY_ID = C.COUNTRY_ID
+LEFT JOIN HR.REGIONS R
+    ON C.REGION_ID = R.REGION_ID
+WHERE R.REGION_NAME IS NOT NULL;
